@@ -4,6 +4,7 @@ export * from './types/wardrobe';
 export * from './types/tryon';
 
 export * from './validators/auth';
+export * from './validators/user';
 export * from './validators/color-analysis';
 export * from './validators/wardrobe';
 export * from './validators/tryon';
