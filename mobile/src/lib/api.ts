@@ -1,5 +1,5 @@
-import * as SecureStore from 'expo-secure-store';
-import type { AuthSession, AuthTokens, LoginInput, RegisterInput, User } from '@personal-stylist/shared';
+import type { AuthSession, AuthTokens, ColorAnalysis, LoginInput, RegisterInput, User } from '@personal-stylist/shared';
+import { tokenStorage } from '@/lib/token-storage';
 
 const API_URL = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:3000';
 
@@ -15,8 +15,8 @@ export class ApiError extends Error {
 
 export async function getTokens(): Promise<AuthTokens | null> {
   const [accessToken, refreshToken] = await Promise.all([
-    SecureStore.getItemAsync(ACCESS_KEY),
-    SecureStore.getItemAsync(REFRESH_KEY),
+    tokenStorage.getItem(ACCESS_KEY),
+    tokenStorage.getItem(REFRESH_KEY),
   ]);
   if (!accessToken || !refreshToken) return null;
   return { accessToken, refreshToken };
@@ -24,13 +24,13 @@ export async function getTokens(): Promise<AuthTokens | null> {
 
 export async function storeTokens(tokens: AuthTokens): Promise<void> {
   await Promise.all([
-    SecureStore.setItemAsync(ACCESS_KEY, tokens.accessToken),
-    SecureStore.setItemAsync(REFRESH_KEY, tokens.refreshToken),
+    tokenStorage.setItem(ACCESS_KEY, tokens.accessToken),
+    tokenStorage.setItem(REFRESH_KEY, tokens.refreshToken),
   ]);
 }
 
 export async function clearTokens(): Promise<void> {
-  await Promise.all([SecureStore.deleteItemAsync(ACCESS_KEY), SecureStore.deleteItemAsync(REFRESH_KEY)]);
+  await Promise.all([tokenStorage.deleteItem(ACCESS_KEY), tokenStorage.deleteItem(REFRESH_KEY)]);
 }
 
 async function parseErrorBody(res: Response): Promise<{ code: string; message: string }> {
@@ -43,9 +43,10 @@ async function parseErrorBody(res: Response): Promise<{ code: string; message: s
 }
 
 async function rawRequest(path: string, options: RequestInit): Promise<Response> {
+  const isFormData = options.body instanceof FormData;
   return fetch(`${API_URL}${path}`, {
     ...options,
-    headers: { 'Content-Type': 'application/json', ...options.headers },
+    headers: { ...(isFormData ? {} : { 'Content-Type': 'application/json' }), ...options.headers },
   });
 }
 
@@ -125,5 +126,34 @@ export const authApi = {
 
   me(): Promise<User> {
     return apiFetch<User>('/api/users/me');
+  },
+};
+
+export const colorAnalysisApi = {
+  async create(clientRequestId: string, imageUri: string, mimeType: string): Promise<{ id: string; status: string }> {
+    const form = new FormData();
+    form.append('clientRequestId', clientRequestId);
+    form.append('image', {
+      uri: imageUri,
+      name: `selfie.${mimeType.split('/')[1] ?? 'jpg'}`,
+      type: mimeType,
+    } as unknown as Blob);
+
+    return apiFetch<{ id: string; status: string }>('/api/color-analyses', {
+      method: 'POST',
+      body: form,
+    });
+  },
+
+  getStatus(id: string): Promise<ColorAnalysis> {
+    return apiFetch<ColorAnalysis>(`/api/color-analyses/${id}/status`);
+  },
+
+  get(id: string): Promise<ColorAnalysis> {
+    return apiFetch<ColorAnalysis>(`/api/color-analyses/${id}`);
+  },
+
+  list(): Promise<ColorAnalysis[]> {
+    return apiFetch<ColorAnalysis[]>('/api/color-analyses');
   },
 };

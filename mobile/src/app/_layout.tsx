@@ -20,6 +20,9 @@ function RootNavigator() {
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Protected guard={isAuthenticated}>
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="analysis/capture" options={{ headerShown: true, title: 'New analysis' }} />
+        <Stack.Screen name="analysis/[id]/processing" />
+        <Stack.Screen name="analysis/[id]/result" options={{ headerShown: true, title: 'Your palette' }} />
       </Stack.Protected>
       <Stack.Protected guard={!isAuthenticated}>
         <Stack.Screen name="login" />
