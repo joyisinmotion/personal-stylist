@@ -1,0 +1,205 @@
+{
+  "_note": "SYNTHETIC PLACEHOLDER FIXTURES. These hex values are hand-picked to represent well-established seasonal-color-analysis archetypes (per PLAN.md validation step 1), not real skin-tone-analysis API output. They stand in for the real fixtures PLAN.md step 2 calls for (~20 credits run through the real YouCam skin-tone-analysis endpoint against curated reference photos) — that step is blocked on the user supplying a YOUCAM_API_KEY and a labeled photo set. Once real fixtures are captured, replace this file's entries with real API responses and re-tune season-mapper.ts thresholds against them.",
+  "entries": [
+    {
+      "label": "spring-1-light-golden",
+      "expectedSeason": "spring",
+      "skinToneHex": "#F0C8A0",
+      "eyeColorHex": "#5FB8A8",
+      "hairColorHex": "#C9A667",
+      "lipColorHex": "#FF7F6B",
+      "eyebrowColorHex": "#B8925A",
+      "sourceNote": "Classic light/clear warm spring archetype: golden-peach skin, warm golden-blonde hair, clear aqua eyes."
+    },
+    {
+      "label": "spring-2-ivory-blonde",
+      "expectedSeason": "spring",
+      "skinToneHex": "#EFC49A",
+      "eyeColorHex": "#7BAE7F",
+      "hairColorHex": "#E8D4A0",
+      "lipColorHex": "#FF9478",
+      "eyebrowColorHex": "#D4B67E",
+      "sourceNote": "Ivory-warm skin with pale golden-blonde hair, light green eyes."
+    },
+    {
+      "label": "spring-3-peach-strawberry-blonde",
+      "expectedSeason": "spring",
+      "skinToneHex": "#F2CDA5",
+      "eyeColorHex": "#8FBFA0",
+      "hairColorHex": "#D9B87A",
+      "lipColorHex": "#FF8A6E",
+      "eyebrowColorHex": "#C29A5E",
+      "sourceNote": "Peachy warm skin, strawberry-blonde hair, teal-green eyes."
+    },
+    {
+      "label": "spring-4-warm-honey",
+      "expectedSeason": "spring",
+      "skinToneHex": "#EEC198",
+      "eyeColorHex": "#6FA890",
+      "hairColorHex": "#B98B4E",
+      "lipColorHex": "#F97C5C",
+      "eyebrowColorHex": "#A67A45",
+      "sourceNote": "Warm honey-blonde hair with medium warm skin; still reads light overall."
+    },
+    {
+      "label": "autumn-1-copper-auburn",
+      "expectedSeason": "autumn",
+      "skinToneHex": "#C89468",
+      "eyeColorHex": "#4E7A4B",
+      "hairColorHex": "#8B4A2B",
+      "lipColorHex": "#B5502E",
+      "eyebrowColorHex": "#6E3A20",
+      "sourceNote": "Classic warm autumn: golden-tan skin, copper-auburn hair, mossy green eyes."
+    },
+    {
+      "label": "autumn-2-deep-brunette",
+      "expectedSeason": "autumn",
+      "skinToneHex": "#B8875C",
+      "eyeColorHex": "#5A3A22",
+      "hairColorHex": "#3B2415",
+      "lipColorHex": "#A8451F",
+      "eyebrowColorHex": "#33200F",
+      "sourceNote": "Deep warm autumn with dark chocolate-brown hair and warm brown eyes."
+    },
+    {
+      "label": "autumn-3-terracotta-chestnut",
+      "expectedSeason": "autumn",
+      "skinToneHex": "#C08F62",
+      "eyeColorHex": "#6B5230",
+      "hairColorHex": "#6B3E23",
+      "lipColorHex": "#C05A34",
+      "eyebrowColorHex": "#5A331C",
+      "sourceNote": "Warm terracotta skin, chestnut hair, hazel eyes."
+    },
+    {
+      "label": "autumn-4-warm-olive",
+      "expectedSeason": "autumn",
+      "skinToneHex": "#AD7F55",
+      "eyeColorHex": "#4A4022",
+      "hairColorHex": "#4A2E1A",
+      "lipColorHex": "#9E4A28",
+      "eyebrowColorHex": "#3E2714",
+      "sourceNote": "Warm olive-tan skin with dark warm-brown hair."
+    },
+    {
+      "label": "autumn-5-deep-espresso",
+      "expectedSeason": "autumn",
+      "skinToneHex": "#946C46",
+      "eyeColorHex": "#3A2C18",
+      "hairColorHex": "#2E1B10",
+      "lipColorHex": "#8B3E22",
+      "eyebrowColorHex": "#241509",
+      "sourceNote": "Deep warm skin with near-black warm brown hair; still clearly warm undertone."
+    },
+    {
+      "label": "summer-1-porcelain-ash-blonde",
+      "expectedSeason": "summer",
+      "skinToneHex": "#E8C8C0",
+      "eyeColorHex": "#7B93A8",
+      "hairColorHex": "#EDEADE",
+      "lipColorHex": "#D67F92",
+      "eyebrowColorHex": "#B5AC9C",
+      "sourceNote": "Classic light cool summer: rosy-porcelain skin, ash-platinum hair, soft blue eyes."
+    },
+    {
+      "label": "summer-2-rose-beige",
+      "expectedSeason": "summer",
+      "skinToneHex": "#EACBC4",
+      "eyeColorHex": "#8090A0",
+      "hairColorHex": "#D8CDBF",
+      "lipColorHex": "#CE7C8E",
+      "eyebrowColorHex": "#A69A88",
+      "sourceNote": "Rose-beige skin, ash-blonde hair, gray-blue eyes."
+    },
+    {
+      "label": "summer-3-cool-taupe-blonde",
+      "expectedSeason": "summer",
+      "skinToneHex": "#E3C2BC",
+      "eyeColorHex": "#6E7C8C",
+      "hairColorHex": "#B8AFA0",
+      "lipColorHex": "#C77488",
+      "eyebrowColorHex": "#948A7A",
+      "sourceNote": "Cool light skin with taupe-blonde hair and slate-blue eyes."
+    },
+    {
+      "label": "summer-4-dusty-rose",
+      "expectedSeason": "summer",
+      "skinToneHex": "#DCC0BA",
+      "eyeColorHex": "#5F7A82",
+      "hairColorHex": "#C7BCAE",
+      "lipColorHex": "#BC6E82",
+      "eyebrowColorHex": "#8C8070",
+      "sourceNote": "Dusty-rose cool skin with light taupe hair, teal-gray eyes."
+    },
+    {
+      "label": "winter-1-fair-cool-black-hair",
+      "expectedSeason": "winter",
+      "skinToneHex": "#E8C8C0",
+      "eyeColorHex": "#2E2620",
+      "hairColorHex": "#1A1310",
+      "lipColorHex": "#C8102E",
+      "eyebrowColorHex": "#160F0C",
+      "sourceNote": "Classic high-contrast winter: fair rosy skin, jet-black hair, dark eyes."
+    },
+    {
+      "label": "winter-2-cool-medium-black-hair",
+      "expectedSeason": "winter",
+      "skinToneHex": "#AC8172",
+      "eyeColorHex": "#3A2E26",
+      "hairColorHex": "#1A1310",
+      "lipColorHex": "#B01040",
+      "eyebrowColorHex": "#140D0A",
+      "sourceNote": "Cool medium skin with black hair and dark eyes; deep cool winter."
+    },
+    {
+      "label": "winter-3-deep-cool",
+      "expectedSeason": "winter",
+      "skinToneHex": "#8A5C4E",
+      "eyeColorHex": "#241B14",
+      "hairColorHex": "#150F0C",
+      "lipColorHex": "#9E1040",
+      "eyebrowColorHex": "#100B08",
+      "sourceNote": "Deep cool skin with near-black hair, cool berry lip."
+    },
+    {
+      "label": "winter-4-cool-medium-deep",
+      "expectedSeason": "winter",
+      "skinToneHex": "#9E7563",
+      "eyeColorHex": "#2C2118",
+      "hairColorHex": "#150F0C",
+      "lipColorHex": "#A81848",
+      "eyebrowColorHex": "#120C09",
+      "sourceNote": "Cool medium-deep skin, near-black hair; clear winter."
+    },
+    {
+      "label": "boundary-warm-light-skin-dark-auburn-hair",
+      "expectedSeason": "spring",
+      "skinToneHex": "#F0C8A0",
+      "eyeColorHex": "#4E7A4B",
+      "hairColorHex": "#8B4A2B",
+      "lipColorHex": "#FF7F6B",
+      "eyebrowColorHex": "#6E3A20",
+      "sourceNote": "Contested boundary case: warm, fair skin paired with medium-dark auburn hair. Some analysts call this a deep/rich spring, others a light autumn. The algorithm's average-lightness depth axis reads the dark hair as pulling this into autumn — a legitimate depth-axis disagreement, not an undertone bug."
+    },
+    {
+      "label": "boundary-cool-light-skin-ash-brown-hair",
+      "expectedSeason": "summer",
+      "skinToneHex": "#E8C8C0",
+      "eyeColorHex": "#7B93A8",
+      "hairColorHex": "#5C4F42",
+      "lipColorHex": "#D67F92",
+      "eyebrowColorHex": "#463C33",
+      "sourceNote": "Contested boundary case: cool, fair skin with medium-dark ash-brown hair (\"soft summer\" in some systems). The algorithm's depth axis reads the hair as deep enough to tip into winter."
+    },
+    {
+      "label": "boundary-cool-medium-skin-white-hair",
+      "expectedSeason": "winter",
+      "skinToneHex": "#AC8172",
+      "eyeColorHex": "#3A2E26",
+      "hairColorHex": "#EDEADE",
+      "lipColorHex": "#B01040",
+      "eyebrowColorHex": "#8C8070",
+      "sourceNote": "Contested boundary case: cool medium skin with prematurely white/gray hair. Classic theory would still call this winter from the skin/eye coloring, but the algorithm's average-lightness depth axis is pulled light by the white hair, landing on summer."
+    }
+  ]
+}
